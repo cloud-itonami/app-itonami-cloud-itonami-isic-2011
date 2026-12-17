@@ -8,11 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace releaseBatch {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,44 +53,32 @@ export namespace releaseBatch {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    isSafetyCritical: {
-      displayName: 'IsSafetyCritical';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    productCode: {
-      displayName: 'ProductCode';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    quantityKg: {
-      displayName: 'QuantityKg';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    releasedAt: {
-      displayName: 'ReleasedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    startedAt: {
-      displayName: 'StartedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    status: {
-      displayName: 'Status';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,10 +98,14 @@ export namespace releaseBatch {
   };
 
   /**
-   * Releases a production batch to market; requires human sign-off if safety-critical.
+   * Confirm ISIC-2011 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,19 +115,15 @@ export namespace releaseBatch {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isSafetyCritical?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly productCode: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quantityKg: ActionParam.PrimitiveType<'double'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly releasedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace releaseBatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Releases a production batch to market; requires human sign-off if safety-critical.
+     * Confirm ISIC-2011 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: releaseBatch.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<releaseBatch.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Releases a production batch to market; requires human sign-off if safety-critical.
+ * Confirm ISIC-2011 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} batchId
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorId]
- * @param {ActionParam.PrimitiveType<"boolean">} [isSafetyCritical]
- * @param {ActionParam.PrimitiveType<"string">} productCode
- * @param {ActionParam.PrimitiveType<"double">} quantityKg
- * @param {ActionParam.PrimitiveType<"timestamp">} [releasedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface releaseBatch extends ActionDefinition<releaseBatch.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'releaseBatch';
-    description: 'Releases a production batch to market; requires human sign-off if safety-critical.';
-    displayName: 'Release Batch';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-2011 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      ProductionBatch: {
+      Isic2011SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: releaseBatch.ParamsDefinition;
-    rid: 'ri.action.release-batch';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'release-batch';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: releaseBatch.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'releaseBatch';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'release-batch';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const releaseBatch: releaseBatch = {
-  apiName: 'releaseBatch',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'release-batch',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

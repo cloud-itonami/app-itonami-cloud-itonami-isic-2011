@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { ChemicalSafetyGovernor } from './ChemicalSafetyGovernor.js';
+import type { Isic2011ConceptNode } from './Isic2011ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcessSafetyRecord {
+export namespace Isic2011CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'description'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'reportedAt'
-    | 'requiresHumanSignoff'
-    | 'resolvedAt'
-    | 'safetyRecordId'
-    | 'severity'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly batch: $SingleLinkAccessor<ProductionBatch>;
-    readonly governor: $SingleLinkAccessor<ChemicalSafetyGovernor>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2011ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,9 +58,9 @@ export namespace ProcessSafetyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Description'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly description: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,39 +82,33 @@ export namespace ProcessSafetyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanSignoff'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresHumanSignoff: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyRecordId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly safetyRecordId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'Severity'
-     */
-    readonly severity: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace ProcessSafetyRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcessSafetyRecord, ProcessSafetyRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2011CrosswalkEdge, Isic2011CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessSafetyRecord.Props = keyof ProcessSafetyRecord.Props,
-  > = $Osdk.Instance<ProcessSafetyRecord, OPTIONS, K>;
+    K extends keyof Isic2011CrosswalkEdge.Props = keyof Isic2011CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2011CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessSafetyRecord.Props = keyof ProcessSafetyRecord.Props,
+    K extends keyof Isic2011CrosswalkEdge.Props = keyof Isic2011CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcessSafetyRecord extends $ObjectTypeDefinition {
+export interface Isic2011CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcessSafetyRecord';
-  primaryKeyApiName: 'safetyRecordId';
+  apiName: 'Isic2011CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcessSafetyRecord.ObjectSet;
-    props: ProcessSafetyRecord.Props;
-    linksType: ProcessSafetyRecord.Links;
-    strictProps: ProcessSafetyRecord.StrictProps;
-    requiredProps: 'safetyRecordId';
-    apiName: 'ProcessSafetyRecord';
-    description: 'A safety observation or concern logged during chemical production, gated by the Chemical Safety Governor.';
-    displayName: 'Process Safety Record';
+    objectSet: Isic2011CrosswalkEdge.ObjectSet;
+    props: Isic2011CrosswalkEdge.Props;
+    linksType: Isic2011CrosswalkEdge.Links;
+    strictProps: Isic2011CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2011CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2011 concepts to external registries.';
+    displayName: 'ISIC-2011 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,25 +160,30 @@ export interface ProcessSafetyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batch: $ObjectMetadata.Link<ProductionBatch, false>;
-      governor: $ObjectMetadata.Link<ChemicalSafetyGovernor, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic2011ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'safetyRecordId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +193,9 @@ export interface ProcessSafetyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Description'
+       *   display name: 'CrosswalkEdgeId'
        */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +217,33 @@ export interface ProcessSafetyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanSignoff'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresHumanSignoff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedAt'
+       *   display name: 'TargetConceptCode'
        */
-      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyRecordId'
+       *   display name: 'TargetSchemeCode'
        */
-      safetyRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Severity'
-       */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface ProcessSafetyRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcessSafetyRecord';
+    rid: 'ri.Isic2011CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'safetyRecordId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcessSafetyRecord = {
+export const Isic2011CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProcessSafetyRecord',
+  apiName: 'Isic2011CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'safetyRecordId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcessSafetyRecord',
+    rid: 'ri.Isic2011CrosswalkEdge',
   },
-} satisfies ProcessSafetyRecord & { internalDoNotUseMetadata: { rid: string } } as ProcessSafetyRecord;
+} satisfies Isic2011CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2011CrosswalkEdge;
