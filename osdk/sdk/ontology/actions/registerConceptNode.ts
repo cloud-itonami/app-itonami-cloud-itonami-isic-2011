@@ -8,11 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logProductionBatch {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,46 +59,34 @@ export namespace logProductionBatch {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    isSafetyCritical: {
-      displayName: 'IsSafetyCritical';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    productCode: {
-      displayName: 'ProductCode';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    quantityKg: {
-      displayName: 'QuantityKg';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    releasedAt: {
-      displayName: 'ReleasedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,10 +104,16 @@ export namespace logProductionBatch {
   };
 
   /**
-   * Creates a new production batch record with initial status and product classification.
+   * Deterministically register a ISIC-2011 concept node from the official codebook.
    */
   export interface Params {
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,19 +123,15 @@ export namespace logProductionBatch {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isSafetyCritical?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly productCode: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quantityKg: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly releasedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace logProductionBatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new production batch record with initial status and product classification.
+     * Deterministically register a ISIC-2011 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logProductionBatch.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logProductionBatch.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new production batch record with initial status and product classification.
+ * Deterministically register a ISIC-2011 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} batchId
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorId]
- * @param {ActionParam.PrimitiveType<"boolean">} [isSafetyCritical]
- * @param {ActionParam.PrimitiveType<"string">} productCode
- * @param {ActionParam.PrimitiveType<"double">} quantityKg
- * @param {ActionParam.PrimitiveType<"timestamp">} [releasedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logProductionBatch extends ActionDefinition<logProductionBatch.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logProductionBatch';
-    description: 'Creates a new production batch record with initial status and product classification.';
-    displayName: 'Log Production Batch';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-2011 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ProductionBatch: {
+      Isic2011ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: logProductionBatch.ParamsDefinition;
-    rid: 'ri.action.log-production-batch';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-production-batch';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: logProductionBatch.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'logProductionBatch';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'log-production-batch';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logProductionBatch: logProductionBatch = {
-  apiName: 'logProductionBatch',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'log-production-batch',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
